@@ -34,6 +34,7 @@ while true; do
         THERMAL_STATE=$(cat "$THERMAL" 2>/dev/null)
         if [ -n "$THERMAL_STATE" ] && [ "$THERMAL_STATE" != "0" ]; then
             echo 0 > "$THERMAL" 2>/dev/null
+            echo "$TARGET" > "$DEVFREQ" 2>/dev/null
             sh $MODDIR/update-desc.sh &
         fi
     fi
